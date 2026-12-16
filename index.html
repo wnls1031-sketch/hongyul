@@ -106,6 +106,19 @@
     background:rgba(248,246,242,.9);
     border-bottom-color:var(--line-soft);
   }
+
+  /* scroll progress */
+  .scroll-progress{
+    position:fixed;top:var(--header-h);left:0;right:0;height:2px;z-index:101;
+    pointer-events:none;background:transparent;
+  }
+  .scroll-progress span{
+    display:block;height:100%;width:100%;
+    background:linear-gradient(90deg,var(--red),var(--red-soft));
+    transform:scaleX(0);transform-origin:left;
+    will-change:transform;
+    transition:transform .12s linear;
+  }
   .header-inner{
     width:min(1200px,100% - 48px);margin-inline:auto;
     display:flex;align-items:center;justify-content:space-between;gap:24px;
@@ -161,6 +174,21 @@
       radial-gradient(ellipse 70% 55% at 78% 18%,rgba(200,53,43,.055),transparent 70%),
       linear-gradient(180deg,rgba(255,255,255,.55),rgba(248,246,242,0) 55%);
   }
+  .hero-aura{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .hero-aura span{
+    position:absolute;display:block;border-radius:50%;
+    filter:blur(46px);will-change:transform,opacity;
+  }
+  .hero-aura__a{
+    width:min(46vw,620px);aspect-ratio:1/1;right:-8%;top:-16%;
+    background:radial-gradient(circle at 50% 50%,rgba(200,53,43,.16),rgba(200,53,43,0) 70%);
+    animation:auraDriftA 17s ease-in-out infinite alternate;
+  }
+  .hero-aura__b{
+    width:min(40vw,540px);aspect-ratio:1/1;left:-12%;top:34%;
+    background:radial-gradient(circle at 50% 50%,rgba(240,206,186,.55),rgba(248,246,242,0) 72%);
+    animation:auraDriftB 23s ease-in-out infinite alternate;
+  }
   .hero-inner{
     position:relative;
     display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);
@@ -215,6 +243,7 @@
   .link-quiet:hover{color:var(--ink);border-color:var(--ink)}
 
   /* hero brand card */
+  .brand-card-wrap{position:relative}
   .brand-card{
     position:relative;
     background:var(--paper);
@@ -222,6 +251,18 @@
     border-radius:3px;
     padding:clamp(28px,3.4vw,44px);
     box-shadow:0 28px 70px -46px rgba(21,21,21,.45);
+    animation:cardFloat 9.5s ease-in-out 1.2s infinite;
+    transition:transform .6s var(--ease),box-shadow .6s var(--ease),border-color .6s var(--ease);
+    will-change:translate;
+  }
+  .brand-card__logo img{transition:transform .7s var(--ease)}
+  @media (hover:hover) and (pointer:fine){
+    .brand-card:hover{
+      transform:perspective(1100px) rotateX(1.6deg) rotateY(-5deg) translateY(-4px);
+      box-shadow:0 44px 92px -48px rgba(21,21,21,.55);
+      border-color:var(--line);
+    }
+    .brand-card:hover .brand-card__logo img{transform:scale(1.035)}
   }
   .brand-card__top{
     display:flex;align-items:center;justify-content:space-between;
@@ -323,9 +364,9 @@
     border:1px solid var(--line);
     padding:9px 18px;border-radius:999px;
     font-size:13.5px;font-weight:500;letter-spacing:.01em;color:var(--ink-70);
-    transition:border-color .24s var(--ease),background .24s var(--ease),color .24s var(--ease);
+    transition:border-color .24s var(--ease),background .24s var(--ease),color .24s var(--ease),transform .24s var(--ease);
   }
-  .chip:hover{border-color:var(--red);background:rgba(200,53,43,.06);color:var(--ink)}
+  .chip:hover{border-color:var(--red);background:rgba(200,53,43,.06);color:var(--ink);transform:translateY(-2px)}
 
   .duties{
     margin-top:16px;
@@ -337,10 +378,14 @@
     display:flex;gap:16px;align-items:flex-start;
     padding:20px 0;border-bottom:1px solid var(--line-soft);
     font-size:.98rem;line-height:1.65;color:var(--ink-70);
+    transition:color .3s var(--ease),padding-left .3s var(--ease);
   }
   .duty span{
     flex:none;width:5px;height:5px;margin-top:11px;background:var(--red);
+    transition:transform .3s var(--ease);
   }
+  .duty:hover{color:var(--ink);padding-left:5px}
+  .duty:hover span{transform:scale(1.7)}
 
   .steps{
     margin-top:16px;
@@ -360,7 +405,9 @@
     font-size:44px;font-weight:200;line-height:1;letter-spacing:-.02em;
     color:var(--red);
     font-variant-numeric:tabular-nums;
+    transition:transform .45s var(--ease);
   }
+  .step:hover .step__no{transform:translateY(-4px)}
   .step h3{margin-top:30px;font-size:1.12rem;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
   .step p{margin-top:10px;font-size:.93rem;line-height:1.7;color:var(--ink-55)}
 
@@ -399,7 +446,10 @@
   .card__tags span{
     font-size:11.5px;letter-spacing:.02em;color:rgba(255,255,255,.58);
     border:1px solid rgba(255,255,255,.2);padding:5px 10px;border-radius:2px;
+    transition:color .3s var(--ease),border-color .3s var(--ease),transform .3s var(--ease);
   }
+  .card:hover .card__tags span{color:rgba(255,255,255,.82);border-color:rgba(255,255,255,.32)}
+  .card__tags span:hover{color:#fff;border-color:var(--red-soft);transform:translateY(-1px)}
 
   /* ---------- partners ---------- */
   .partners-grid{
@@ -507,7 +557,13 @@
   .trust-card{
     background:var(--bg);border:1px solid var(--line-soft);
     padding:30px 30px 32px;display:flex;gap:20px;align-items:flex-start;
+    transition:transform .4s var(--ease),border-color .4s var(--ease),background .4s var(--ease),box-shadow .4s var(--ease);
   }
+  .trust-card:hover{
+    transform:translateY(-3px);border-color:var(--line);background:#FCFAF7;
+    box-shadow:0 26px 52px -44px rgba(21,21,21,.4);
+  }
+  .trust-card:hover .trust-card__tags span{border-color:var(--line);color:var(--ink-70)}
   .trust-card__no{flex:none;font-size:12px;font-weight:600;letter-spacing:.14em;color:var(--red);padding-top:5px}
   .trust-card h3{font-size:1.1rem;font-weight:600;letter-spacing:-.015em;line-height:1.45}
   .trust-card p{margin-top:10px;font-size:.94rem;line-height:1.78;color:var(--ink-70)}
@@ -515,6 +571,7 @@
   .trust-card__tags span{
     font-size:11.5px;letter-spacing:.01em;color:var(--ink-55);
     border:1px solid var(--line);padding:4px 10px;border-radius:2px;
+    transition:border-color .3s var(--ease),color .3s var(--ease);
   }
   .sub-head{margin-top:clamp(56px,7vw,84px);display:flex;align-items:baseline;gap:14px}
   .sub-head span{font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--red)}
@@ -592,31 +649,55 @@
   .footer-copy{flex:none;color:rgba(255,255,255,.38);white-space:nowrap}
 
   /* ---------- motion ---------- */
-  .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
-  .reveal.is-in{opacity:1;transform:none}
-  .reveal[data-delay="1"]{transition-delay:.08s}
-  .reveal[data-delay="2"]{transition-delay:.16s}
-  .reveal[data-delay="3"]{transition-delay:.24s}
-  .reveal[data-delay="4"]{transition-delay:.32s}
+  .reveal{
+    opacity:0;translate:0 28px;
+    transition:opacity .78s var(--ease),translate .78s var(--ease);
+  }
+  .reveal.is-in{opacity:1;translate:0 0}
+  .reveal[data-delay="1"]{transition-delay:.07s}
+  .reveal[data-delay="2"]{transition-delay:.14s}
+  .reveal[data-delay="3"]{transition-delay:.21s}
+  .reveal[data-delay="4"]{transition-delay:.28s}
+  .reveal[data-delay="5"]{transition-delay:.35s}
+  .reveal[data-delay="6"]{transition-delay:.42s}
 
-  .hero-enter{opacity:0;transform:translateY(26px);animation:enter .9s var(--ease) forwards}
+  .hero-enter{opacity:0;transform:translateY(26px);animation:enter .95s var(--ease) forwards}
   .hero-enter[data-delay="1"]{animation-delay:.1s}
   .hero-enter[data-delay="2"]{animation-delay:.2s}
   .hero-enter[data-delay="3"]{animation-delay:.3s}
   .hero-enter[data-delay="4"]{animation-delay:.4s}
-  @keyframes enter{to{opacity:1;transform:none}}
+  .hero-enter[data-delay="5"]{animation-delay:.5s}
+  .hero-enter[data-delay="6"]{animation-delay:.6s}
+  @keyframes enter{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+
+  @keyframes auraDriftA{
+    0%{transform:translate3d(0,0,0) scale(1);opacity:.8}
+    100%{transform:translate3d(-5%,6%,0) scale(1.14);opacity:1}
+  }
+  @keyframes auraDriftB{
+    0%{transform:translate3d(0,0,0) scale(1.06);opacity:.5}
+    100%{transform:translate3d(6%,-7%,0) scale(.94);opacity:.85}
+  }
+  @keyframes cardFloat{
+    0%,100%{translate:0 0}
+    50%{translate:0 -12px}
+  }
 
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     *,*::before,*::after{animation-duration:.001ms!important;animation-delay:0ms!important;transition-duration:.001ms!important}
-    .reveal{opacity:1;transform:none}
+    .reveal{opacity:1;translate:0 0}
     .hero-enter{opacity:1;transform:none}
+    .hero-aura span{animation:none}
+    .brand-card{animation:none}
+    .brand-card:hover{transform:none}
+    .btn:hover,.chip:hover,.trust-card:hover,.partner-card:hover,.duty:hover{transform:none}
   }
 
   /* ---------- responsive ---------- */
   @media (max-width:1080px){
     .hero-inner{grid-template-columns:minmax(0,1fr);gap:48px}
-    .brand-card{max-width:520px}
+    .brand-card,.brand-card-wrap{max-width:520px}
     .hero-side-note{display:none}
     .about-grid{grid-template-columns:minmax(0,1fr)}
     .about-mark{max-width:440px}
@@ -627,7 +708,7 @@
   }
 
   @media (min-width:761px) and (max-width:1080px){
-    .brand-card{margin-left:auto}
+    .brand-card,.brand-card-wrap{margin-left:auto}
   }
 
   @media (max-width:1279px){
@@ -672,6 +753,7 @@
     .brand img{width:112px}
 
     .hero{padding-top:calc(var(--header-h) + 52px);padding-bottom:64px}
+    .hero-aura span{filter:blur(34px)}
     .hero h1{margin-top:20px;line-height:1.28}
     .hero-sub{margin-top:22px}
     .hero-actions{margin-top:32px;gap:18px}
@@ -731,7 +813,7 @@
 <body>
 <noscript>
   <style>
-    .reveal,.hero-enter{opacity:1!important;transform:none!important}
+    .reveal,.hero-enter{opacity:1!important;transform:none!important;translate:0 0!important}
     .menu-toggle{display:none!important}
     .site-header{position:static;height:auto;padding:16px 0}
     .header-inner{flex-wrap:wrap;justify-content:flex-start;gap:16px}
@@ -761,9 +843,12 @@
   </div>
 </header>
 
+<div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+
 <main id="main">
   <!-- HERO -->
   <section class="hero" id="top">
+    <div class="hero-aura" aria-hidden="true"><span class="hero-aura__a"></span><span class="hero-aura__b"></span></div>
     <div class="wrap">
       <div class="hero-inner">
         <div class="hero-copy">
@@ -788,35 +873,37 @@
           </div>
         </div>
 
-        <figure class="brand-card hero-enter" data-delay="4" aria-label="홍율 HONGYUL 로고">
-          <div class="brand-card__top">
-            <span class="mark-dot" aria-hidden="true"></span>
-            <span>HONGYUL STUDIO</span>
-          </div>
-          <div class="brand-card__logo">
-            <img src="assets/logo-stack.png" alt="홍율 HONGYUL 심볼 로고" width="672" height="591">
-          </div>
-          <figcaption class="brand-card__foot">
-            <span>공연 · 아티스트 · 관객</span>
-            <b>홍율</b>
-          </figcaption>
-        </figure>
+        <div class="brand-card-wrap hero-enter" data-delay="4">
+          <figure class="brand-card" aria-label="홍율 HONGYUL 로고">
+            <div class="brand-card__top">
+              <span class="mark-dot" aria-hidden="true"></span>
+              <span>HONGYUL STUDIO</span>
+            </div>
+            <div class="brand-card__logo">
+              <img src="assets/logo-stack.png" alt="홍율 HONGYUL 심볼 로고" width="672" height="591">
+            </div>
+            <figcaption class="brand-card__foot">
+              <span>공연 · 아티스트 · 관객</span>
+              <b>홍율</b>
+            </figcaption>
+          </figure>
+        </div>
       </div>
 
-      <ul class="trust-strip hero-enter" data-delay="4" aria-label="기관 협업 핵심 역량">
-        <li class="trust-strip__item">
+      <ul class="trust-strip" aria-label="기관 협업 핵심 역량">
+        <li class="trust-strip__item hero-enter" data-delay="3">
           <span class="trust-strip__label">Official Business</span>
           <span class="trust-strip__text">정식 사업자<br>세금계산서·카드전표 증빙 지원</span>
         </li>
-        <li class="trust-strip__item">
+        <li class="trust-strip__item hero-enter" data-delay="4">
           <span class="trust-strip__label">Group Booking</span>
           <span class="trust-strip__text">문화재단·공연장<br>단체 예매·좌석 배분 진행</span>
         </li>
-        <li class="trust-strip__item">
+        <li class="trust-strip__item hero-enter" data-delay="5">
           <span class="trust-strip__label">Settlement</span>
           <span class="trust-strip__text">예매 오픈부터<br>사후 정산 내역서까지</span>
         </li>
-        <li class="trust-strip__item">
+        <li class="trust-strip__item hero-enter" data-delay="6">
           <span class="trust-strip__label">Dedicated</span>
           <span class="trust-strip__text">전담 응대<br>빠른 일정 공유·소통</span>
         </li>
@@ -1033,13 +1120,13 @@
       </div>
 
       <div class="sub-head reveal"><span>Scope</span><h3>주요 대행 업무</h3></div>
-      <div class="duties reveal" data-delay="1" aria-label="주요 업무">
-        <div class="duty"><span aria-hidden="true"></span>기관·단체 인원에 맞춘 단체 예매 대행</div>
-        <div class="duty"><span aria-hidden="true"></span>공연별 예매 오픈 일정 관리와 좌석 확보</div>
-        <div class="duty"><span aria-hidden="true"></span>관람 인원·좌석 구역 배분, 초대·복지 관람 운영</div>
-        <div class="duty"><span aria-hidden="true"></span>예매 내역·수수료 정산 내역서와 증빙 자료 제공</div>
-        <div class="duty"><span aria-hidden="true"></span>현장 수령·발권 및 당일 진행 지원</div>
-        <div class="duty"><span aria-hidden="true"></span>공연·전시·페스티벌 등 장르별 예매 대행</div>
+      <div class="duties" aria-label="주요 업무">
+        <div class="duty reveal" data-delay="1"><span aria-hidden="true"></span>기관·단체 인원에 맞춘 단체 예매 대행</div>
+        <div class="duty reveal" data-delay="2"><span aria-hidden="true"></span>공연별 예매 오픈 일정 관리와 좌석 확보</div>
+        <div class="duty reveal" data-delay="3"><span aria-hidden="true"></span>관람 인원·좌석 구역 배분, 초대·복지 관람 운영</div>
+        <div class="duty reveal" data-delay="4"><span aria-hidden="true"></span>예매 내역·수수료 정산 내역서와 증빙 자료 제공</div>
+        <div class="duty reveal" data-delay="5"><span aria-hidden="true"></span>현장 수령·발권 및 당일 진행 지원</div>
+        <div class="duty reveal" data-delay="6"><span aria-hidden="true"></span>공연·전시·페스티벌 등 장르별 예매 대행</div>
       </div>
 
       <div class="sub-head reveal"><span>Process</span><h3>진행 절차</h3></div>
@@ -1147,14 +1234,30 @@
   var nav = document.getElementById('primaryNav');
   var toggle = document.getElementById('menuToggle');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var bar = document.getElementById('scrollProgress');
 
-  /* header background on scroll */
-  var onScroll = function () {
-    if (window.scrollY > 8) header.classList.add('is-scrolled');
+  /* header background + scroll progress */
+  var ticking = false;
+  var updateScroll = function () {
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    if (y > 8) header.classList.add('is-scrolled');
     else header.classList.remove('is-scrolled');
+    if (bar) {
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      var p = max > 1 ? y / max : 0;
+      p = p < 0 ? 0 : (p > 1 ? 1 : p);
+      bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+    }
+    ticking = false;
   };
-  onScroll();
+  var onScroll = function () {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(updateScroll);
+  };
+  updateScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
 
   /* mobile menu */
   var closeMenu = function () {
@@ -1176,19 +1279,54 @@
   window.addEventListener('resize', function () { if (window.innerWidth > 760) closeMenu(); });
 
   /* reveal on scroll */
-  var items = document.querySelectorAll('.reveal');
+  var items = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  var show = function (el) { el.classList.add('is-in'); };
+  var io = null;
+
+  /* safety sweep: anything on screen or already scrolled past is shown,
+     so a missed intersection never leaves content invisible */
+  var sweep = function () {
+    var vh = window.innerHeight;
+    items.forEach(function (el) {
+      if (el.classList.contains('is-in')) return;
+      var r = el.getBoundingClientRect();
+      if (r.top < vh * 0.96 || r.bottom <= 0) {
+        show(el);
+        if (io) io.unobserve(el);
+      }
+    });
+  };
+  var sweepTick = false;
+  var onSweepScroll = function () {
+    if (sweepTick) return;
+    sweepTick = true;
+    window.requestAnimationFrame(function () { sweepTick = false; sweep(); });
+  };
+
   if (reduce || !('IntersectionObserver' in window)) {
-    items.forEach(function (el) { el.classList.add('is-in'); });
+    items.forEach(show);
   } else {
-    var io = new IntersectionObserver(function (entries) {
+    io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
-          entry.target.classList.add('is-in');
+          show(entry.target);
           io.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.14, rootMargin: '0px 0px -8% 0px' });
+    }, { threshold: 0.01, rootMargin: '0px 0px -4% 0px' });
     items.forEach(function (el) { io.observe(el); });
+
+    window.requestAnimationFrame(function () {
+      window.requestAnimationFrame(sweep);
+    });
+    window.addEventListener('load', sweep);
+    window.addEventListener('scroll', onSweepScroll, { passive: true });
+    window.addEventListener('resize', function () { window.setTimeout(sweep, 120); });
+    window.addEventListener('hashchange', function () { window.setTimeout(sweep, 320); });
+    window.addEventListener('pageshow', function (e) { if (e.persisted) sweep(); });
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) sweep(); });
+    window.setTimeout(sweep, 400);
+    window.setTimeout(sweep, 1400);
   }
 
   /* active nav */
