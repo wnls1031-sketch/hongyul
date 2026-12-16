@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>홍율 HONGYUL | 공연·문화예술 홍보 마케팅 &amp; 티켓 구매대행</title>
-<meta name="description" content="공연과 관객을 잇는 문화예술 홍보·마케팅 스튜디오, 홍율(HONGYUL). 공연·아티스트 홍보 마케팅부터 기획사·기관 맞춤형 티켓 구매대행까지 문화예술 현장의 실무를 함께합니다.">
+<title>홍율 HONGYUL | 공연·문화예술 홍보 마케팅 &amp; 기관·기업 티켓 예매·정산 대행</title>
+<meta name="description" content="공연과 관객을 잇는 문화예술 홍보·마케팅 스튜디오, 홍율(HONGYUL). 공연·아티스트 홍보 마케팅과 기관·기업 맞춤형 티켓 예매·정산 대행을 함께합니다.">
 <meta name="theme-color" content="#F8F6F2">
 <link rel="canonical" href="https://hongyul.kr/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="홍율 HONGYUL">
-<meta property="og:title" content="홍율 HONGYUL | 공연·문화예술 홍보 마케팅 &amp; 티켓 구매대행">
-<meta property="og:description" content="공연과 관객을 잇는 문화예술 홍보·마케팅 스튜디오. 공연·아티스트 홍보 마케팅부터 기획사·기관 맞춤형 티켓 구매대행까지.">
+<meta property="og:title" content="홍율 HONGYUL | 공연·문화예술 홍보 마케팅 &amp; 기관·기업 티켓 예매·정산 대행">
+<meta property="og:description" content="공연과 관객을 잇는 문화예술 홍보·마케팅 스튜디오. 공연·아티스트 홍보 마케팅과 기관·기업 맞춤형 티켓 예매·정산 대행, 기관 파트너십까지.">
 <meta property="og:url" content="https://hongyul.kr/">
 <meta property="og:image" content="https://hongyul.kr/assets/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -20,6 +20,27 @@
 <link rel="apple-touch-icon" href="assets/favicon.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "홍율 HONGYUL",
+  "alternateName": "HONGYUL",
+  "url": "https://hongyul.kr/",
+  "email": "hongyul_studio@naver.com",
+  "description": "공연·문화예술 홍보 마케팅과 기관·기업 맞춤형 티켓 예매·정산 대행 스튜디오",
+  "vatID": "546-72-00518",
+  "foundingDate": "2026-07-28",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "광명역로 28, 오피스텔동 911호 (일직동, 광명역센트럴자이오피스텔)",
+    "addressLocality": "광명시",
+    "addressRegion": "경기도",
+    "addressCountry": "KR"
+  },
+  "areaServed": "KR"
+}
+</script>
 <style>
   :root{
     --red:#C8352B;
@@ -227,20 +248,22 @@
     font-size:10.5px;letter-spacing:.32em;text-transform:uppercase;color:rgba(21,21,21,.35);
   }
 
-  /* scroll cue */
-  .scroll-cue{
-    display:flex;align-items:center;gap:12px;
-    margin-top:82px;
-    font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-55);
+  /* trust strip (hero) */
+  .trust-strip{
+    position:relative;
+    margin-top:clamp(56px,6vw,80px);
+    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
   }
-  .scroll-cue i{
-    display:block;width:1px;height:44px;background:var(--line);position:relative;overflow:hidden;
+  .trust-strip__item{
+    border-top:1px solid var(--line);
+    padding:20px 24px 0 0;
+    display:flex;flex-direction:column;gap:7px;
   }
-  .scroll-cue i::after{
-    content:"";position:absolute;left:0;top:-44px;width:1px;height:44px;background:var(--red);
-    animation:cue 2.6s var(--ease) infinite;
+  .trust-strip__item + .trust-strip__item{padding-left:24px;border-left:1px solid var(--line-soft)}
+  .trust-strip__label{
+    font-size:10.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--red);
   }
-  @keyframes cue{0%{top:-44px}60%,100%{top:44px}}
+  .trust-strip__text{font-size:.92rem;line-height:1.55;font-weight:500;color:var(--ink-70)}
 
   /* ---------- section scaffolding ---------- */
   .section{padding:clamp(78px,9vw,132px) 0;position:relative}
@@ -305,7 +328,7 @@
   .chip:hover{border-color:var(--red);background:rgba(200,53,43,.06);color:var(--ink)}
 
   .duties{
-    margin-top:clamp(56px,7vw,84px);
+    margin-top:16px;
     display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
     gap:0 64px;
     border-top:1px solid var(--line);
@@ -320,7 +343,7 @@
   }
 
   .steps{
-    margin-top:clamp(56px,7vw,88px);
+    margin-top:16px;
     display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
     gap:1px;background:var(--line);
     border-top:1px solid var(--line);
@@ -378,9 +401,133 @@
     border:1px solid rgba(255,255,255,.2);padding:5px 10px;border-radius:2px;
   }
 
+  /* ---------- partners ---------- */
+  .partners-grid{
+    margin-top:clamp(48px,6vw,72px);
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;
+  }
+  .partner-card{
+    grid-column:span 1;
+    position:relative;display:flex;flex-direction:column;
+    background:var(--paper);
+    border:1px solid var(--line-soft);
+    padding:32px 30px 34px;
+    min-height:300px;
+    transition:transform .34s var(--ease),border-color .34s var(--ease),box-shadow .34s var(--ease);
+  }
+  .partner-card:hover{
+    transform:translateY(-4px);
+    border-color:var(--line);
+    box-shadow:0 30px 60px -46px rgba(21,21,21,.4);
+  }
+  .partner-card--featured{grid-column:span 2;padding:clamp(28px,3vw,40px)}
+  .partner-card__top{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding-bottom:18px;border-bottom:1px solid var(--line-soft);
+  }
+  .partner-card__badge{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:10.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--red);
+  }
+  .partner-card__badge::before{content:"";width:7px;height:7px;background:currentColor}
+  .partner-card__cat{font-size:12px;font-weight:500;color:var(--ink-55);letter-spacing:.04em}
+  .partner-card__main{margin-top:26px;display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+  .partner-card--featured .partner-card__main{
+    grid-template-columns:200px minmax(0,1fr);gap:clamp(24px,3vw,40px);align-items:start;
+  }
+  .partner-card__logo{
+    position:relative;width:200px;aspect-ratio:1/1;
+    background:var(--bg);border:1px solid var(--line-soft);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+    padding:18px;text-align:center;
+  }
+  .partner-card__logo::before{
+    content:"";position:absolute;top:-1px;left:-1px;width:22px;height:22px;
+    border-top:2px solid var(--red);border-left:2px solid var(--red);
+  }
+  .partner-logo__dot{width:9px;height:9px;background:var(--red);margin-bottom:8px}
+  .partner-logo__org{font-size:11px;font-weight:500;letter-spacing:.04em;color:var(--ink-55)}
+  .partner-logo__dept{font-size:1.32rem;font-weight:700;letter-spacing:-.02em;line-height:1.25;color:var(--ink)}
+  .partner-card h3{
+    font-size:clamp(1.18rem,1.6vw,1.42rem);line-height:1.4;font-weight:700;letter-spacing:-.025em;
+  }
+  .partner-card__info > p{margin-top:12px;font-size:.95rem;line-height:1.78;color:var(--ink-70)}
+  .partner-scope{margin-top:20px;border-top:1px solid var(--line-soft)}
+  .partner-scope li{
+    display:flex;gap:14px;align-items:baseline;
+    padding:10px 0;border-bottom:1px solid var(--line-soft);
+    font-size:.92rem;line-height:1.6;color:var(--ink-70);
+  }
+  .partner-scope li span{flex:none;font-size:11px;font-weight:600;letter-spacing:.12em;color:var(--red)}
+  .partner-links{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px 22px}
+  .partner-links a{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:13px;font-weight:500;color:var(--ink);
+    border-bottom:1px solid var(--line);padding-bottom:2px;
+    transition:color .2s var(--ease),border-color .2s var(--ease);
+  }
+  .partner-links a:hover{color:var(--red);border-color:var(--red)}
+  .partner-links a svg{flex:none;transition:transform .3s var(--ease)}
+  .partner-links a:hover svg{transform:translate(2px,-2px)}
+
+  .partner-card--invite{
+    background:var(--footer-bg);border-color:var(--footer-bg);color:#fff;
+    overflow:hidden;padding:32px 30px 34px;
+  }
+  .partner-card--invite:hover{background:#191919;border-color:#191919}
+  .partner-card--invite::after{
+    content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--red-soft);
+    transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease);
+  }
+  .partner-card--invite:hover::after{transform:scaleX(1)}
+  .partner-card--invite .partner-card__top{border-bottom-color:rgba(255,255,255,.14)}
+  .partner-card--invite .partner-card__badge{color:var(--red-soft)}
+  .partner-card--invite .partner-card__cat{color:rgba(255,255,255,.5)}
+  .partner-card--invite h3{
+    margin-top:24px;font-size:1.22rem;line-height:1.45;font-weight:600;letter-spacing:-.02em;color:#fff;
+  }
+  .partner-card--invite p{margin-top:14px;font-size:.93rem;line-height:1.75;color:rgba(255,255,255,.64);flex:1}
+  .invite-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:22px}
+  .invite-tags li{
+    font-size:11.5px;color:rgba(255,255,255,.62);
+    border:1px solid rgba(255,255,255,.2);padding:5px 10px;border-radius:2px;
+  }
+  .invite-link{
+    margin-top:24px;display:inline-flex;align-items:center;gap:10px;align-self:flex-start;
+    font-size:14px;font-weight:600;color:#fff;border-bottom:1px solid rgba(255,255,255,.4);padding-bottom:3px;
+    transition:color .2s var(--ease),border-color .2s var(--ease);
+  }
+  .invite-link:hover{color:var(--red-soft);border-color:var(--red-soft)}
+
+  /* ---------- ticket trust ---------- */
+  .trust-grid{
+    margin-top:clamp(48px,6vw,72px);
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;
+  }
+  .trust-card{
+    background:var(--bg);border:1px solid var(--line-soft);
+    padding:30px 30px 32px;display:flex;gap:20px;align-items:flex-start;
+  }
+  .trust-card__no{flex:none;font-size:12px;font-weight:600;letter-spacing:.14em;color:var(--red);padding-top:5px}
+  .trust-card h3{font-size:1.1rem;font-weight:600;letter-spacing:-.015em;line-height:1.45}
+  .trust-card p{margin-top:10px;font-size:.94rem;line-height:1.78;color:var(--ink-70)}
+  .trust-card__tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+  .trust-card__tags span{
+    font-size:11.5px;letter-spacing:.01em;color:var(--ink-55);
+    border:1px solid var(--line);padding:4px 10px;border-radius:2px;
+  }
+  .sub-head{margin-top:clamp(56px,7vw,84px);display:flex;align-items:baseline;gap:14px}
+  .sub-head span{font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--red)}
+  .sub-head h3{font-size:1.08rem;font-weight:600;letter-spacing:-.01em}
+  .ticket-note{
+    margin-top:30px;display:flex;gap:14px;align-items:flex-start;
+    font-size:.9rem;line-height:1.7;color:var(--ink-55);
+  }
+  .ticket-note::before{content:"";flex:none;width:5px;height:5px;background:var(--red);margin-top:9px}
+
   /* ---------- contact ---------- */
   .contact{
-    background:var(--paper);
+    background:var(--bg);
     border-top:1px solid var(--line-soft);
   }
   .contact-grid{
@@ -464,7 +611,6 @@
     *,*::before,*::after{animation-duration:.001ms!important;animation-delay:0ms!important;transition-duration:.001ms!important}
     .reveal{opacity:1;transform:none}
     .hero-enter{opacity:1;transform:none}
-    .scroll-cue i::after{display:none}
   }
 
   /* ---------- responsive ---------- */
@@ -475,6 +621,9 @@
     .about-grid{grid-template-columns:minmax(0,1fr)}
     .about-mark{max-width:440px}
     .contact-grid{grid-template-columns:minmax(0,1fr)}
+    .partners-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .partner-card--featured,.partner-card--invite{grid-column:span 2}
+    .partner-card--featured .partner-card__main{grid-template-columns:170px minmax(0,1fr)}
   }
 
   @media (min-width:761px) and (max-width:1080px){
@@ -493,6 +642,7 @@
     .step{padding:28px 24px 32px}
     .step h3{margin-top:18px}
     .duties{grid-template-columns:minmax(0,1fr);gap:0}
+    .trust-grid{grid-template-columns:minmax(0,1fr)}
   }
 
   @media (max-width:760px){
@@ -527,7 +677,12 @@
     .hero-actions{margin-top:32px;gap:18px}
     .btn{height:52px;padding:0 24px;font-size:14.5px;width:100%}
     .hero-actions .btn{width:100%}
-    .scroll-cue{margin-top:52px}
+    .trust-strip{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:44px}
+    .trust-strip__item{padding:18px 16px 18px 0}
+    .trust-strip__item + .trust-strip__item{padding-left:16px;border-left:1px solid var(--line-soft)}
+    .trust-strip__item:nth-child(odd){padding-left:0;border-left:0}
+    .trust-strip__item:nth-child(n+3){padding-bottom:0}
+    .trust-strip__text{font-size:.88rem}
     .brand-card{padding:24px}
     .brand-card__logo{padding:20px 0}
     .brand-card__logo img{width:min(100%,200px)}
@@ -535,7 +690,20 @@
     .section{padding:72px 0}
     .section-head h2{font-size:1.7rem}
     .pillar{grid-template-columns:44px minmax(0,1fr);gap:14px;padding:20px 0}
-    .steps{margin-top:48px}
+    .partners-grid{grid-template-columns:minmax(0,1fr);gap:16px}
+    .partner-card,.partner-card--featured,.partner-card--invite{grid-column:auto;min-height:0}
+    .partner-card{padding:26px 22px 28px}
+    .partner-card--invite{padding:28px 22px 30px}
+    .partner-card__main{margin-top:22px}
+    .partner-card--featured .partner-card__main{grid-template-columns:minmax(0,1fr);gap:22px}
+    .partner-card__logo{width:136px;padding:14px}
+    .partner-logo__dept{font-size:1.08rem}
+    .partner-card--invite h3{margin-top:20px;font-size:1.12rem}
+    .partner-card--invite h3 br{display:none}
+    .trust-card{padding:24px 20px 26px;gap:14px}
+    .ticket-note{margin-top:24px}
+    .sub-head{margin-top:48px}
+    .steps{margin-top:16px}
     .step__no{font-size:36px}
     .card{padding:28px 24px 32px}
     .card h3{font-size:1.1rem;margin-top:20px}
@@ -582,6 +750,7 @@
     </a>
     <nav class="nav" id="primaryNav" aria-label="주요 메뉴">
       <a href="#about">About</a>
+      <a href="#partners">Partners</a>
       <a href="#marketing">Marketing</a>
       <a href="#ticket">Ticket Agency</a>
       <a href="#contact">Contact</a>
@@ -605,8 +774,8 @@
             스튜디오
           </h1>
           <p class="hero-sub hero-enter" data-delay="2">
-            공연·아티스트 홍보 마케팅부터 기획사·기관 맞춤형 티켓 구매대행까지,
-            문화예술 현장에 꼭 필요한 실무를 함께합니다.
+            공연·아티스트 홍보 마케팅부터 공공기관·문화재단·기업 맞춤형
+            티켓 예매·정산 대행까지, 문화예술 현장에 꼭 필요한 실무를 함께합니다.
           </p>
           <div class="hero-actions hero-enter" data-delay="3">
             <a class="btn btn--primary" href="#contact">
@@ -634,10 +803,24 @@
         </figure>
       </div>
 
-      <div class="scroll-cue hero-enter" data-delay="4">
-        <i aria-hidden="true"></i>
-        <span>Scroll to explore</span>
-      </div>
+      <ul class="trust-strip hero-enter" data-delay="4" aria-label="기관 협업 핵심 역량">
+        <li class="trust-strip__item">
+          <span class="trust-strip__label">Official Business</span>
+          <span class="trust-strip__text">정식 사업자<br>세금계산서·카드전표 증빙 지원</span>
+        </li>
+        <li class="trust-strip__item">
+          <span class="trust-strip__label">Group Booking</span>
+          <span class="trust-strip__text">문화재단·공연장<br>단체 예매·좌석 배분 진행</span>
+        </li>
+        <li class="trust-strip__item">
+          <span class="trust-strip__label">Settlement</span>
+          <span class="trust-strip__text">예매 오픈부터<br>사후 정산 내역서까지</span>
+        </li>
+        <li class="trust-strip__item">
+          <span class="trust-strip__label">Dedicated</span>
+          <span class="trust-strip__text">전담 응대<br>빠른 일정 공유·소통</span>
+        </li>
+      </ul>
     </div>
     <span class="hero-side-note" aria-hidden="true">Stage · Content · Audience</span>
   </section>
@@ -656,7 +839,7 @@
           <p class="reveal" data-delay="2">
             홍율(HONGYUL)은 공연과 관객 사이를 잇는 문화예술 홍보·마케팅 스튜디오입니다.
             무대 위의 작품이 제대로 소개되고, 관객이 자연스럽게 그 자리에 닿을 수 있도록
-            콘텐츠 기획과 홍보 마케팅, 티켓 구매대행을 하나의 흐름으로 다룹니다.
+            콘텐츠 기획과 홍보 마케팅, 티켓 예매·정산 대행을 하나의 흐름으로 다룹니다.
           </p>
           <p class="reveal" data-delay="2">
             공연 현장에서 쌓은 감각을 바탕으로 아티스트와 작품의 이야기를 관객의 언어로 옮기고,
@@ -676,18 +859,82 @@
               <span class="pillar__no">02</span>
               <div>
                 <h3>홍보 마케팅</h3>
-                <p>채널 운영부터 타깃 광고 집행까지, 목표에 맞춰 홍보를 운용합니다.</p>
+                <p>채널 운영부터 타깃 광고 집행까지, 목표에 맞춰 홍보를 운영합니다.</p>
               </div>
             </div>
             <div class="pillar reveal" data-delay="3">
               <span class="pillar__no">03</span>
               <div>
-                <h3>티켓 구매대행</h3>
-                <p>단체·기관 관람을 예매부터 전달·정산까지 한 번에 대행합니다.</p>
+                <h3>티켓 예매·정산 대행</h3>
+                <p>기관·기업 단체 관람을 예매부터 전달·정산까지 한 번에 대행합니다.</p>
               </div>
             </div>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARTNERS & PORTFOLIO -->
+  <section class="section" id="partners">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow reveal">Partners &amp; Portfolio</p>
+        <h2 class="reveal" data-delay="1">함께한 기관,<br>함께할 파트너.</h2>
+        <p class="reveal" data-delay="2">
+          지금까지 교육 기관·공공기관·문화재단·공연기획사와 문화예술 콘텐츠 제작과 단체 예매 실무를 맡아 왔습니다.
+          그동안의 파트너와 실제 진행한 업무를 소개합니다.
+        </p>
+      </div>
+
+      <!-- 확장형 그리드: 새 파트너는 아래 partner-card 기사(article) 블록을 복사해 추가합니다 -->
+      <div class="partners-grid">
+        <article class="partner-card partner-card--featured reveal" data-delay="1">
+          <div class="partner-card__top">
+            <span class="partner-card__badge">Official Partner</span>
+            <span class="partner-card__cat">교육 기관</span>
+          </div>
+          <div class="partner-card__main">
+            <!-- 로고 파일이 준비되면 이 타이포 타일을 이미지 태그로 교체 -->
+            <div class="partner-card__logo" aria-hidden="true">
+              <span class="partner-logo__dot"></span>
+              <span class="partner-logo__org">용인예술과학대학교</span>
+              <span class="partner-logo__dept">실용음악과</span>
+            </div>
+            <div class="partner-card__info">
+              <h3>용인예술과학대학교 실용음악과</h3>
+              <p>실용음악과의 공식 온라인 채널을 운영하며, 입시 홍보 콘텐츠의 기획·제작부터 타깃 광고 집행까지 담당하고 있습니다.</p>
+              <ul class="partner-scope">
+                <li><span>01</span>공식 블로그·인스타그램 채널 운영</li>
+                <li><span>02</span>입시 홍보 콘텐츠 기획·제작</li>
+                <li><span>03</span>인스타그램 광고 운영</li>
+              </ul>
+              <div class="partner-links">
+                <a href="https://blog.naver.com/yasumusic" target="_blank" rel="noopener">공식 블로그 blog.naver.com/yasumusic
+                  <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12L12 4M12 4H5.5M12 4V10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+                <a href="https://www.instagram.com/yongin_art_vocal/" target="_blank" rel="noopener">인스타그램 @yongin_art_vocal
+                  <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12L12 4M12 4H5.5M12 4V10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="partner-card partner-card--invite reveal" data-delay="2">
+          <div class="partner-card__top">
+            <span class="partner-card__badge">Partnership</span>
+            <span class="partner-card__cat">제휴 안내</span>
+          </div>
+          <h3>공공기관·문화재단과<br>함께할 파트너를 찾습니다</h3>
+          <p>단체 예매 운영과 문화예술 홍보 콘텐츠 제작이 필요하신 기관·기업은 편하게 연락 주세요. 필요한 업무부터 시작하셔도 됩니다.</p>
+          <ul class="invite-tags" aria-label="제휴 대상">
+            <li>공공기관</li><li>문화재단</li><li>공연기획사</li><li>교육기관</li>
+          </ul>
+          <a class="invite-link" href="#contact">파트너십 문의하기
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12L12 4M12 4H5.5M12 4V10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </article>
       </div>
     </div>
   </section>
@@ -699,7 +946,7 @@
         <p class="eyebrow reveal">Promotion &amp; Contents</p>
         <h2 class="reveal" data-delay="1">홍보 마케팅</h2>
         <p class="reveal" data-delay="2">
-          공연과 아티스트를 온라인에서 발견되게 만드는 일. 기획부터 제작, 운영, 리포트까지
+          공연과 아티스트가 온라인에서 발견되도록 만드는 일. 기획부터 제작, 운영, 성과 확인까지
           한 팀처럼 움직입니다.
         </p>
       </div>
@@ -715,12 +962,12 @@
           <span class="card__no">02</span>
           <h3>공식 채널 운영 및<br>타깃 맞춤형 광고 집행</h3>
           <p>블로그·인스타그램 등 공식 채널을 운영하고, 관객층에 맞춘 광고를 설계해 집행과 성과 확인까지 진행합니다.</p>
-          <div class="card__tags"><span>채널 운영</span><span>메타 광고</span><span>성과 리포트</span></div>
+          <div class="card__tags"><span>채널 운영</span><span>메타 광고</span><span>성과 보고</span></div>
         </article>
         <article class="card reveal" data-delay="3">
           <span class="card__no">03</span>
           <h3>공연·강연 현장 리포트 및<br>브랜드 아카이빙</h3>
-          <p>공연과 강연 현장을 기록해 리포트로 정리하고, 브랜드의 자산이 되는 아카이브로 남깁니다.</p>
+          <p>공연과 강연 현장을 기록해 정리하고, 브랜드의 자산이 되는 아카이브로 남깁니다.</p>
           <div class="card__tags"><span>현장 취재</span><span>리포트</span><span>아카이빙</span></div>
         </article>
       </div>
@@ -728,53 +975,93 @@
   </section>
 
   <!-- TICKET AGENCY -->
-  <section class="section" id="ticket">
+  <section class="section section--white" id="ticket">
     <div class="wrap">
       <div class="ticket-top">
         <div class="section-head">
-          <p class="eyebrow reveal">Ticket Purchasing Agency</p>
-          <h2 class="reveal" data-delay="1">티켓 구매대행</h2>
+          <p class="eyebrow reveal">Ticket &amp; Settlement Agency</p>
+          <h2 class="reveal" data-delay="1">기관·기업 맞춤형<br>티켓 예매 및 정산 대행</h2>
           <p class="reveal" data-delay="2">
-            기획사·공연장·기관·단체를 위한 맞춤형 티켓 구매 및 예매 대행 서비스입니다.
-            관람 인원과 일정, 좌석 조건을 먼저 확인하고 가장 알맞은 방법으로 예매를 진행합니다.
+            문화재단·공공기관·공연장·기획사·기업의 단체 관람 업무를 예매 오픈 일정 관리부터
+            현장 수령, 사후 정산까지 한 창구에서 진행합니다.
           </p>
         </div>
         <div class="reveal" data-delay="2">
           <ul class="chips" aria-label="주요 대상">
-            <li class="chip">기획사</li>
-            <li class="chip">공연장</li>
-            <li class="chip">기관·단체</li>
+            <li class="chip">문화재단</li>
+            <li class="chip">공공기관</li>
+            <li class="chip">공연장·기획사</li>
             <li class="chip">기업·학교</li>
+            <li class="chip">복지·단체</li>
           </ul>
         </div>
       </div>
 
-      <div class="duties reveal" data-delay="1" aria-label="주요 업무">
-        <div class="duty"><span aria-hidden="true"></span>기관·단체 인원에 맞춘 단체 티켓 구매 대행</div>
-        <div class="duty"><span aria-hidden="true"></span>공연별 예매 오픈 일정 관리와 좌석 확보</div>
-        <div class="duty"><span aria-hidden="true"></span>관람 인원·좌석 구역 배분 조율</div>
-        <div class="duty"><span aria-hidden="true"></span>예매 내역과 수수료 정산 자료 정리</div>
-        <div class="duty"><span aria-hidden="true"></span>현장 수령·발권 및 당일 진행 지원</div>
-        <div class="duty"><span aria-hidden="true"></span>공연·전시·페스티벌 등 장르별 예매 대응</div>
+      <div class="trust-grid" aria-label="기관 협업 신뢰 포인트">
+        <article class="trust-card reveal" data-delay="1">
+          <span class="trust-card__no">01</span>
+          <div>
+            <h3>세금계산서·카드전표 발행</h3>
+            <p>홍율 사업자 명의로 세금계산서와 계산서를 발행하고, 카드전표 등 기관 예산 처리에 필요한 증빙을 지원합니다.</p>
+            <div class="trust-card__tags"><span>세금계산서</span><span>계산서</span><span>카드전표</span></div>
+          </div>
+        </article>
+        <article class="trust-card reveal" data-delay="2">
+          <span class="trust-card__no">02</span>
+          <div>
+            <h3>단체 예매와 좌석 배분</h3>
+            <p>문화재단·공연장 단체 예매를 대행하고, 초대·복지 관람 대상 인원과 좌석 구역을 배분합니다.</p>
+            <div class="trust-card__tags"><span>단체 예매</span><span>복지 관람</span><span>초대 관람</span></div>
+          </div>
+        </article>
+        <article class="trust-card reveal" data-delay="1">
+          <span class="trust-card__no">03</span>
+          <div>
+            <h3>예매 오픈부터 정산까지</h3>
+            <p>예매 오픈 일정 관리와 좌석 확보, 현장 수령·발권, 정산 내역서 작성까지 한 흐름으로 진행합니다.</p>
+            <div class="trust-card__tags"><span>오픈 일정 관리</span><span>현장 수령·발권</span><span>정산 내역서</span></div>
+          </div>
+        </article>
+        <article class="trust-card reveal" data-delay="2">
+          <span class="trust-card__no">04</span>
+          <div>
+            <h3>접수부터 정산까지 한 담당자</h3>
+            <p>중간에 담당자가 바뀌지 않습니다. 진행 상황과 변동 사항을 빠짐없이 알려드리고, 확인이 필요한 부분은 바로 여쭙습니다.</p>
+            <div class="trust-card__tags"><span>담당자 배정</span><span>진행 상황 공유</span></div>
+          </div>
+        </article>
       </div>
 
+      <div class="sub-head reveal"><span>Scope</span><h3>주요 대행 업무</h3></div>
+      <div class="duties reveal" data-delay="1" aria-label="주요 업무">
+        <div class="duty"><span aria-hidden="true"></span>기관·단체 인원에 맞춘 단체 예매 대행</div>
+        <div class="duty"><span aria-hidden="true"></span>공연별 예매 오픈 일정 관리와 좌석 확보</div>
+        <div class="duty"><span aria-hidden="true"></span>관람 인원·좌석 구역 배분, 초대·복지 관람 운영</div>
+        <div class="duty"><span aria-hidden="true"></span>예매 내역·수수료 정산 내역서와 증빙 자료 제공</div>
+        <div class="duty"><span aria-hidden="true"></span>현장 수령·발권 및 당일 진행 지원</div>
+        <div class="duty"><span aria-hidden="true"></span>공연·전시·페스티벌 등 장르별 예매 대행</div>
+      </div>
+
+      <div class="sub-head reveal"><span>Process</span><h3>진행 절차</h3></div>
       <div class="steps">
         <div class="step reveal" data-delay="1">
           <div class="step__no">01</div>
           <h3>의뢰 접수</h3>
-          <p>공연 정보와 관람 인원, 희망 일정과 좌석 조건을 확인합니다.</p>
+          <p>공연 정보와 관람 인원, 희망 일정·좌석 조건, 정산 방식을 확인합니다.</p>
         </div>
         <div class="step reveal" data-delay="2">
           <div class="step__no">02</div>
-          <h3>단체 구매 대행</h3>
-          <p>예매 오픈 일정에 맞춰 좌석을 확보하고 구매를 진행합니다.</p>
+          <h3>단체 예매·좌석 확보</h3>
+          <p>예매 오픈 일정에 맞춰 좌석을 확보하고 관람 인원·좌석 구역을 배분합니다.</p>
         </div>
         <div class="step reveal" data-delay="3">
           <div class="step__no">03</div>
-          <h3>티켓 전달 및 정산</h3>
-          <p>티켓을 전달하고 예매 내역과 정산을 마무리합니다.</p>
+          <h3>현장 수령과 정산</h3>
+          <p>티켓 전달과 당일 진행을 지원하고, 예매 내역과 정산 내역서를 정리해 드립니다.</p>
         </div>
       </div>
+
+      <p class="ticket-note reveal">공공기관·문화재단 담당자께는 문의 주실 때 계약·정산에 필요한 사업자 정보와 증빙 서류 안내를 함께 드립니다.</p>
     </div>
   </section>
 
@@ -786,7 +1073,7 @@
           <p class="eyebrow reveal">Contact</p>
           <h2 class="reveal" data-delay="1">공연과 브랜드를,<br><span>관객에게 닿게.</span></h2>
           <p class="contact-lead reveal" data-delay="2">
-            공연 홍보·콘텐츠 제작, 티켓 구매대행 문의를 이메일로 보내 주세요.
+            공연 홍보·콘텐츠 제작, 기관·기업 티켓 예매·정산 대행, 파트너십 문의를 이메일로 보내 주세요.
             진행 일정과 필요한 내용을 확인한 뒤 회신드립니다.
           </p>
           <div class="contact-cta reveal" data-delay="3">
@@ -810,11 +1097,15 @@
           </div>
           <div class="info-row">
             <dt>Service</dt>
-            <dd>홍보 마케팅 · 콘텐츠 제작 · 티켓 구매대행</dd>
+            <dd>홍보 마케팅 · 콘텐츠 제작 · 티켓 예매·정산 대행</dd>
+          </div>
+          <div class="info-row">
+            <dt>Billing</dt>
+            <dd>세금계산서 · 계산서 · 카드전표 지원</dd>
           </div>
         </dl>
       </div>
-      <p class="info-note reveal">문의 시 공연명(또는 프로젝트명), 희망 일정, 원하시는 진행 내용(홍보·콘텐츠 / 티켓 대행)을 함께 알려 주시면 더 빠르게 안내드릴 수 있습니다.</p>
+      <p class="info-note reveal">문의 시 공연명(또는 프로젝트명), 희망 일정, 원하시는 진행 내용(홍보·콘텐츠 / 티켓 예매·정산 / 파트너십)을 함께 알려 주시면 더 빠르게 안내드릴 수 있습니다.</p>
     </div>
   </section>
 </main>
@@ -828,6 +1119,7 @@
       </div>
       <nav class="footer-links" aria-label="바로가기">
         <a href="#about">About</a>
+        <a href="#partners">Partners</a>
         <a href="#marketing">Marketing</a>
         <a href="#ticket">Ticket Agency</a>
         <a href="#contact">Contact</a>
